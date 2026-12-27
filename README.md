@@ -2,9 +2,11 @@
 
 **大肥鱼海蓝版 · Windows x64 · 仅供非商业使用**
 
-[下载 AFC 完整版（含 115 个动画）](https://github.com/ke-lei/chat-time/releases/latest/download/AFC-Windows-x64.zip)　·　[版本说明](https://github.com/ke-lei/chat-time/releases/latest)　·　[完整源码与测试](https://github.com/ke-lei/chat-time/releases/latest/download/AFC-source.zip)　·　[校验值](https://github.com/ke-lei/chat-time/releases/latest/download/SHA256SUMS.txt)　·　[版权与许可](COPYRIGHT.md)
+[下载 AFC 完整版（含 115 个动画）](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Windows-x64.zip)　·　[版本说明](https://github.com/ke-lei/AFC/releases/latest)　·　[完整源码与测试](https://github.com/ke-lei/AFC/releases/latest/download/AFC-source.zip)　·　[校验值](https://github.com/ke-lei/AFC/releases/latest/download/SHA256SUMS.txt)　·　[版权与许可](COPYRIGHT.md)
 
 AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记录放在同一个桌面面板中。大肥鱼的动画可在离线时播放。
+
+> **仓库已更名**　项目已从 `ke-lei/chat-time` 迁移至 `ke-lei/AFC`，原有发行版和提交记录均保留。旧版检查更新失败时，请按[手动升级步骤](#已经在用旧版)操作。如果需要指定版本，可直接打开 [AFC 3.5.0 发行页](https://github.com/ke-lei/AFC/releases/tag/v3.5.0) 或[下载 3.5.0 完整包](https://github.com/ke-lei/AFC/releases/download/v3.5.0/AFC-Windows-x64.zip)。
 
 [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
 
@@ -63,7 +65,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 **3.6.0 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
 
-**检查更新失败，或本机已是 3.6.0 预览版**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.0 完整包](https://github.com/ke-lei/chat-time/releases/download/v3.6.0/AFC-Windows-x64.zip)，按以下步骤手动切换。
+**检查更新失败，或本机已是 3.6.0 预览版**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.0 完整包](https://github.com/ke-lei/AFC/releases/download/v3.6.0/AFC-Windows-x64.zip)，按以下步骤手动切换。
 
 1. 将整个 AFC 文件夹解压到新目录，保留原目录。想先试用，可以打开新目录中的 `AFC-pet-lab.exe`。
 2. 保存输入、处理好正在计时的任务，从托盘退出旧版，然后打开新目录中的 `AFC.exe`。
@@ -71,7 +73,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 若要回到 3.3.0，请先在新版完成或重置当前一轮计时再退出。3.3.0 无法读取含本组轮次的新计时文件。
 
-**大肥鱼 3.0.2 和早期单文件版**　请[下载旧版更新助手](https://github.com/ke-lei/chat-time/releases/latest/download/AFC-Upgrade.exe)。助手适用于支持的旧版 chat-time 和 ai-for-corian 等程序，内含下载时的完整包和 115 个动画。保存正在编辑的内容，确认助手识别出的旧程序，点「立即更新」。
+**大肥鱼 3.0.2 和早期单文件版**　请[下载旧版更新助手](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Upgrade.exe)。助手适用于支持的旧版 chat-time 和 ai-for-corian 等程序，内含下载时的完整包和 115 个动画。保存正在编辑的内容，确认助手识别出的旧程序，点「立即更新」。
 
 请优先在旧版运行时打开助手。找不到安装位置或存在多份安装时，可选择原来的主程序。助手只识别已核对的原版文件。AFC 3.0.2 原位切换，更早的单文件版保留旧文件，今后请使用 AFC 桌面入口。已开启的旧版 Codex 跟随启动会转换为 Windows 登录启动，未开启的不会自动打开。更新未通过启动检查时会尝试恢复原版。
 
@@ -88,12 +90,12 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 - 如果缺少动画或播放组件，点「检查更新」，再点「修复动画」或「修复并重启」。体验版占用文件时先关闭体验版。更新需要连接 GitHub。
 - 维护页点「检查文件」可离线自检。发现问题后点「查看未通过的文件」核对文件名和原因。自检仅与本机清单比对，不验证清单来源，也不会下载或改动文件。
 - 如切换中断，先重新运行 `AFC.exe`。也可运行 `AFC-Update.exe` 恢复。保留备份目录，直到恢复成功。无法启动时可重新下载完整包。单独的 `AFC-App-x64.zip` 供更新器使用。
-- `chat-time.exe` 和 `ai-for-corian.exe` 是供历史版本识别的更新附件，文件名沿用旧协议。助手的[源码和测试](https://github.com/ke-lei/chat-time/releases/latest/download/AFC-Upgrade-source.zip)及[校验表](https://github.com/ke-lei/chat-time/releases/latest/download/AFC-Upgrade-SHA256.txt)单独提供。
+- `chat-time.exe` 和 `ai-for-corian.exe` 是供历史版本识别的更新附件，文件名沿用旧协议。助手的[源码和测试](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Upgrade-source.zip)及[校验表](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Upgrade-SHA256.txt)单独提供。
 - 使用自定义动作时，将它们单独存放，在 `AFC.exe` 旁的 `pet-media.txt` 中写入该目录的一行本地绝对路径。迁移时保留此配置。自定义文件缺失或无法打开时，使用内置动画。更新只维护自带的 `PetMedia`，请保留原文件名。
 
 ## 下载后如何核对文件
 
-下载 [3.6.0 校验表](https://github.com/ke-lei/chat-time/releases/download/v3.6.0/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
+下载 [3.6.0 校验表](https://github.com/ke-lei/AFC/releases/download/v3.6.0/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\AFC-Windows-x64.zip | Select-Object -ExpandProperty Hash
@@ -105,7 +107,7 @@ Get-Content -LiteralPath .\SHA256SUMS.txt | Select-String '  AFC-Windows-x64\.zi
 <details>
 <summary>旧版专用工具 · AFC 3.1.7、3.2.0 和 3.3.0</summary>
 
-**[下载 AFC 离线检查 1.0](https://github.com/ke-lei/chat-time/raw/refs/heads/main/AFC-Check.zip)**　适用于 Windows x64 和 .NET Framework 4.8，含源码、测试和使用说明。可选工具，独立于 AFC 的安装和更新。解压后打开 `AFC-Check.exe`。
+**[下载 AFC 离线检查 1.0](https://github.com/ke-lei/AFC/raw/refs/heads/main/AFC-Check.zip)**　适用于 Windows x64 和 .NET Framework 4.8，含源码、测试和使用说明。可选工具，独立于 AFC 的安装和更新。解压后打开 `AFC-Check.exe`。
 
 | 你手头的文件 | 在工具里怎么做 |
 | --- | --- |
