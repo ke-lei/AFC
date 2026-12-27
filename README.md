@@ -10,7 +10,17 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
 
-## 3.6.0 · 给剪贴记录起名字
+## 3.6.1 · 升级后找回剪贴历史
+
+从不同入口打开 AFC 时，旧版可能把记录存到了两个位置。新版首次迁移会备份同一 Windows 账户下的旧库和设置，合并普通用户目录与 Codex 缓存中的历史。以后升级和重启使用固定目录 `%USERPROFILE%\.ai-for-corian\ClipNest`。
+
+- 相同内容保留最近复制时间、收藏、置顶和已有名称。两个不同的自定义名称各保留一条。文件记录保留原路径。
+- 如果恢复的普通记录超出当前保留设置，先暂停记录和清理。打开 ClipNest 设置，调高上限或确认清理。
+- 如果提示无法确认旧库位置，请从托盘退出 AFC，再从文件资源管理器双击日常版 `AFC.exe`。不要删除原目录或重置设置。
+
+**请留意本机副本。** 清空当前历史不会删除旧库和记录目录中 `Backup` 下的迁移备份。完成迁移后，后续启动不会重复导入旧快照，旧版新增的记录也不会自动同步。
+
+### 给剪贴记录起名字
 
 在 ClipNest 右键记录选择「编辑名称」，选中后按 `F2`，或点「⋯」进入详情。输入名称后按 `Enter` 保存，按 `Esc` 取消。点「恢复默认名称」再保存，记录就会恢复两行显示。
 
@@ -63,9 +73,9 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 已经在用旧版
 
-**3.6.0 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
+**3.6.1 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
 
-**检查更新失败，或本机已是 3.6.0 预览版**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.0 完整包](https://github.com/ke-lei/AFC/releases/download/v3.6.0/AFC-Windows-x64.zip)，按以下步骤手动切换。
+**检查更新失败，或预览版没有提示更新**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.1 完整包](https://github.com/ke-lei/AFC/releases/download/v3.6.1/AFC-Windows-x64.zip)，按以下步骤手动切换。
 
 1. 将整个 AFC 文件夹解压到新目录，保留原目录。想先试用，可以打开新目录中的 `AFC-pet-lab.exe`。
 2. 保存输入、处理好正在计时的任务，从托盘退出旧版，然后打开新目录中的 `AFC.exe`。
@@ -95,7 +105,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 下载后如何核对文件
 
-下载 [3.6.0 校验表](https://github.com/ke-lei/AFC/releases/download/v3.6.0/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
+下载 [3.6.1 校验表](https://github.com/ke-lei/AFC/releases/download/v3.6.1/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\AFC-Windows-x64.zip | Select-Object -ExpandProperty Hash
@@ -126,7 +136,7 @@ Get-Content -LiteralPath .\SHA256SUMS.txt | Select-String '  AFC-Windows-x64\.zi
 3C114ACC6F5DE44EE90AE2C8DB17A366AA8815BD1DE416E3820B13D60609A371
 ```
 
-仅适用于 `AFC-Check.zip`。3.6.0 完整包请用上方的 PowerShell 命令核对。
+仅适用于 `AFC-Check.zip`。3.6.1 完整包请用上方的 PowerShell 命令核对。
 
 </details>
 
