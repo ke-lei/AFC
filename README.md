@@ -8,7 +8,15 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
 
-## 3.5.0 · 常用操作
+## 3.6.0 · 给剪贴记录起名字
+
+在 ClipNest 右键记录选择「编辑名称」，选中后按 `F2`，或点「⋯」进入详情。输入名称后按 `Enter` 保存，按 `Esc` 取消。点「恢复默认名称」再保存，记录就会恢复两行显示。
+
+例如给一张截图命名为「排版参考」。列表会保留缩略图、尺寸和时间。搜索「排版参考 960×540」可以同时核对名称和尺寸。文本、链接和文件也可以命名，原内容仍可预览、搜索和复制。
+
+名称在本机加密保存，重复复制后保留。名称随记录清理，常用内容可收藏或置顶。给文件记录改名不会改动磁盘上的文件。
+
+## 常用操作
 
 在 chat-time 或 ClipNest 中对照两版文字，按 F3 逐处查看改动。还可以从计时工具返回原文，或把几条剪贴记录按指定顺序合并复制。
 
@@ -53,9 +61,9 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 已经在用旧版
 
-**3.5.0 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
+**3.6.0 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
 
-**检查更新失败，或本机已是 3.5.0 预览版**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.5.0 完整包](https://github.com/ke-lei/chat-time/releases/download/v3.5.0/AFC-Windows-x64.zip)，按以下步骤手动切换。
+**检查更新失败，或本机已是 3.6.0 预览版**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.0 完整包](https://github.com/ke-lei/chat-time/releases/download/v3.6.0/AFC-Windows-x64.zip)，按以下步骤手动切换。
 
 1. 将整个 AFC 文件夹解压到新目录，保留原目录。想先试用，可以打开新目录中的 `AFC-pet-lab.exe`。
 2. 保存输入、处理好正在计时的任务，从托盘退出旧版，然后打开新目录中的 `AFC.exe`。
@@ -85,7 +93,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 下载后如何核对文件
 
-下载 [3.5.0 校验表](https://github.com/ke-lei/chat-time/releases/download/v3.5.0/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
+下载 [3.6.0 校验表](https://github.com/ke-lei/chat-time/releases/download/v3.6.0/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\AFC-Windows-x64.zip | Select-Object -ExpandProperty Hash
@@ -116,7 +124,7 @@ Get-Content -LiteralPath .\SHA256SUMS.txt | Select-String '  AFC-Windows-x64\.zi
 3C114ACC6F5DE44EE90AE2C8DB17A366AA8815BD1DE416E3820B13D60609A371
 ```
 
-仅适用于 `AFC-Check.zip`。3.5.0 完整包请用上方的 PowerShell 命令核对。
+仅适用于 `AFC-Check.zip`。3.6.0 完整包请用上方的 PowerShell 命令核对。
 
 </details>
 
