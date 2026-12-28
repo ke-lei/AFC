@@ -10,29 +10,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
 
-## 3.6.3 · ClipNest 星标置顶（源码补丁）
-
-**3.6.3 的修改已提供为[源码补丁](AFC-3.6.1-to-3.6.3.patch)。** 上方下载按钮指向最新正式发行版。运行 3.6.1 时，星星仍表示收藏。
-
-<details>
-<summary>从 3.6.1 源码构建 3.6.3</summary>
-
-在空目录中打开 PowerShell 7，使用 Git for Windows 和 .NET Framework 4.8，执行以下命令。程序构建和动画文件的放置方法见解压后的 `构建说明.txt`。
-
-```powershell
-$ErrorActionPreference = 'Stop'
-Invoke-WebRequest 'https://raw.githubusercontent.com/ke-lei/AFC/596d10879e99e65419c5f7b1d5c945f75eedcf5c/AFC-source.zip' -OutFile 'AFC-source.zip'
-Invoke-WebRequest 'https://raw.githubusercontent.com/ke-lei/AFC/main/AFC-3.6.1-to-3.6.3.patch' -OutFile 'AFC-3.6.1-to-3.6.3.patch'
-if ((Get-FileHash 'AFC-source.zip').Hash -ne '090B3615D7A65AC4BEED0967C63B5EC701C302DBD0CCC22A7DDB41E8EF6952A4') { throw '3.6.1 源码校验失败' }
-if ((Get-FileHash 'AFC-3.6.1-to-3.6.3.patch').Hash -ne 'E31138557E2DDA7B3287CA9FF48424AB267DE7F1836B8BB5E096C45CCAD824EF') { throw '补丁校验失败' }
-Expand-Archive 'AFC-source.zip' -DestinationPath 'AFC-3.6.3'
-Set-Location 'AFC-3.6.3'
-git -c core.autocrlf=false apply --whitespace=nowarn ../AFC-3.6.1-to-3.6.3.patch
-if ($LASTEXITCODE) { throw '补丁未能应用，请检查源码版本和目录' }
-./src/Build.ps1 -PetVideo -Destination (Join-Path $PWD '播放器')
-```
-
-</details>
+## 3.6.3 · ClipNest 星标置顶
 
 点空心星星把记录移到「置顶」，再点实心星星让它按原复制时间归位。点「⋯」进入详情可以收藏或取消收藏，已有收藏仍可在「收藏」页找到。
 
