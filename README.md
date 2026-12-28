@@ -10,6 +10,36 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
 
+## 3.6.3 · ClipNest 星标置顶（源码补丁）
+
+**3.6.3 的修改已提供为[源码补丁](AFC-3.6.1-to-3.6.3.patch)。** 上方下载按钮指向最新正式发行版。运行 3.6.1 时，星星仍表示收藏。
+
+<details>
+<summary>从 3.6.1 源码构建 3.6.3</summary>
+
+在空目录中打开 PowerShell 7，使用 Git for Windows 和 .NET Framework 4.8，执行以下命令。程序构建和动画文件的放置方法见解压后的 `构建说明.txt`。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+Invoke-WebRequest 'https://raw.githubusercontent.com/ke-lei/AFC/596d10879e99e65419c5f7b1d5c945f75eedcf5c/AFC-source.zip' -OutFile 'AFC-source.zip'
+Invoke-WebRequest 'https://raw.githubusercontent.com/ke-lei/AFC/main/AFC-3.6.1-to-3.6.3.patch' -OutFile 'AFC-3.6.1-to-3.6.3.patch'
+if ((Get-FileHash 'AFC-source.zip').Hash -ne '090B3615D7A65AC4BEED0967C63B5EC701C302DBD0CCC22A7DDB41E8EF6952A4') { throw '3.6.1 源码校验失败' }
+if ((Get-FileHash 'AFC-3.6.1-to-3.6.3.patch').Hash -ne 'E31138557E2DDA7B3287CA9FF48424AB267DE7F1836B8BB5E096C45CCAD824EF') { throw '补丁校验失败' }
+Expand-Archive 'AFC-source.zip' -DestinationPath 'AFC-3.6.3'
+Set-Location 'AFC-3.6.3'
+git -c core.autocrlf=false apply --whitespace=nowarn ../AFC-3.6.1-to-3.6.3.patch
+if ($LASTEXITCODE) { throw '补丁未能应用，请检查源码版本和目录' }
+./src/Build.ps1 -PetVideo -Destination (Join-Path $PWD '播放器')
+```
+
+</details>
+
+点空心星星把记录移到「置顶」，再点实心星星让它按原复制时间归位。点「⋯」进入详情可以收藏或取消收藏，已有收藏仍可在「收藏」页找到。
+
+- 修复刚重复复制同一条记录时，点星星偶尔无法置顶的问题。
+- 在长列表中从详情页置顶、取消置顶或收藏后，返回时仍能看到选中的记录。搜索词和筛选条件会保留。
+- 如果星星仍然只改变收藏，请从托盘退出旧版，检查快捷方式指向的文件夹，再打开新版。旧版在运行时，双击新版可能只会唤起已有窗口。
+
 ## 3.6.1 · 升级后找回剪贴历史
 
 从不同入口打开 AFC 时，旧版可能把记录存到了两个位置。新版首次迁移会备份同一 Windows 账户下的旧库和设置，合并普通用户目录与 Codex 缓存中的历史。以后升级和重启使用固定目录 `%USERPROFILE%\.ai-for-corian\ClipNest`。
@@ -73,9 +103,9 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 已经在用旧版
 
-**3.6.1 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
+**AFC 从 3.6.1 起兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
 
-**检查更新失败，或预览版没有提示更新**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.1 完整包](https://github.com/ke-lei/AFC/releases/download/v3.6.1/AFC-Windows-x64.zip)，按以下步骤手动切换。
+**检查更新失败，或预览版没有提示更新**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载最新完整包](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Windows-x64.zip)，按以下步骤手动切换。
 
 1. 将整个 AFC 文件夹解压到新目录，保留原目录。想先试用，可以打开新目录中的 `AFC-pet-lab.exe`。
 2. 保存输入、处理好正在计时的任务，从托盘退出旧版，然后打开新目录中的 `AFC.exe`。
@@ -105,7 +135,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
 
 ## 下载后如何核对文件
 
-下载 [3.6.1 校验表](https://github.com/ke-lei/AFC/releases/download/v3.6.1/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
+下载 [最新版校验表](https://github.com/ke-lei/AFC/releases/latest/download/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\AFC-Windows-x64.zip | Select-Object -ExpandProperty Hash
@@ -136,7 +166,7 @@ Get-Content -LiteralPath .\SHA256SUMS.txt | Select-String '  AFC-Windows-x64\.zi
 3C114ACC6F5DE44EE90AE2C8DB17A366AA8815BD1DE416E3820B13D60609A371
 ```
 
-仅适用于 `AFC-Check.zip`。3.6.1 完整包请用上方的 PowerShell 命令核对。
+仅适用于 `AFC-Check.zip`。当前完整包请用上方的 PowerShell 命令核对。
 
 </details>
 

@@ -1,0 +1,615 @@
+diff --git a/release/README.md b/release/README.md
+index 590a4ee..bfe7c87 100644
+--- a/release/README.md
++++ b/release/README.md
+@@ -10,6 +10,14 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
+ 
+ [第一次使用](#第一次使用)　·　[从旧版升级](#已经在用旧版)　·　[下载后如何核对文件](#下载后如何核对文件)　·　[七页图文指南（3.3.0）](AFC-Guide.pdf)　·　[常见问题](#常见问题)
+ 
++## 3.6.3 · ClipNest 星标置顶
++
++点空心星星把记录移到「置顶」，再点实心星星让它按原复制时间归位。点「⋯」进入详情可以收藏或取消收藏，已有收藏仍可在「收藏」页找到。
++
++- 修复刚重复复制同一条记录时，点星星偶尔无法置顶的问题。
++- 在长列表中从详情页置顶、取消置顶或收藏后，返回时仍能看到选中的记录。搜索词和筛选条件会保留。
++- 如果星星仍然只改变收藏，请从托盘退出旧版，检查快捷方式指向的文件夹，再打开新版。旧版在运行时，双击新版可能只会唤起已有窗口。
++
+ ## 3.6.1 · 升级后找回剪贴历史
+ 
+ 从不同入口打开 AFC 时，旧版可能把记录存到了两个位置。新版首次迁移会备份同一 Windows 账户下的旧库和设置，合并普通用户目录与 Codex 缓存中的历史。以后升级和重启使用固定目录 `%USERPROFILE%\.ai-for-corian\ClipNest`。
+@@ -73,9 +81,9 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
+ 
+ ## 已经在用旧版
+ 
+-**3.6.1 正式版兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
++**AFC 从 3.6.1 起兼容项目的新旧地址。** 使用 AFC 3.1.0 或更高版本时，先打开「维护 → 软件更新」，点「检查更新」。发现新版后点「立即更新」。程序会复用通过校验的动画，完成后自动重启。
+ 
+-**检查更新失败，或预览版没有提示更新**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载 3.6.1 完整包](https://github.com/ke-lei/AFC/releases/download/v3.6.1/AFC-Windows-x64.zip)，按以下步骤手动切换。
++**检查更新失败，或预览版没有提示更新**　较早的程序可能只认旧地址，预览版也可能因版本号相同而不提示更新。请[下载最新完整包](https://github.com/ke-lei/AFC/releases/latest/download/AFC-Windows-x64.zip)，按以下步骤手动切换。
+ 
+ 1. 将整个 AFC 文件夹解压到新目录，保留原目录。想先试用，可以打开新目录中的 `AFC-pet-lab.exe`。
+ 2. 保存输入、处理好正在计时的任务，从托盘退出旧版，然后打开新目录中的 `AFC.exe`。
+@@ -105,7 +113,7 @@ AFC 把互动桌宠、悬浮时钟、Codex 对话时间线和 ClipNest 剪贴记
+ 
+ ## 下载后如何核对文件
+ 
+-下载 [3.6.1 校验表](https://github.com/ke-lei/AFC/releases/download/v3.6.1/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
++下载 [最新版校验表](https://github.com/ke-lei/AFC/releases/latest/download/SHA256SUMS.txt)，和同版完整包放在同一目录。打开该目录的 PowerShell 窗口，运行以下命令。
+ 
+ ~~~powershell
+ Get-FileHash -Algorithm SHA256 -LiteralPath .\AFC-Windows-x64.zip | Select-Object -ExpandProperty Hash
+@@ -136,7 +144,7 @@ Get-Content -LiteralPath .\SHA256SUMS.txt | Select-String '  AFC-Windows-x64\.zi
+ 3C114ACC6F5DE44EE90AE2C8DB17A366AA8815BD1DE416E3820B13D60609A371
+ ```
+ 
+-仅适用于 `AFC-Check.zip`。3.6.1 完整包请用上方的 PowerShell 命令核对。
++仅适用于 `AFC-Check.zip`。当前完整包请用上方的 PowerShell 命令核对。
+ 
+ </details>
+ 
+diff --git a/release/快速开始.txt b/release/快速开始.txt
+index 3e1ec86..8e10935 100644
+--- a/release/快速开始.txt
++++ b/release/快速开始.txt
+@@ -1,6 +1,11 @@
+ AFC · 大肥鱼海蓝版
+ Windows x64 便携版  |  仅供非商业使用
+ 
++3.6.3 · ClipNest 星标置顶
++点空心星星把记录移到「置顶」，点实心星星取消置顶，记录按原复制时间归位。
++点记录右侧「⋯」进入详情，选择「收藏」或「取消收藏」。已有收藏仍在「收藏」页，置顶和收藏互不影响。
++从详情页置顶或取消置顶后，返回列表会看到这条记录的新位置。若星星仍然只改变收藏，请先从托盘退出旧版，核对快捷方式后再打开新版。
++
+ 3.6.1 · ClipNest 升级后找回剪贴历史
+ 旧版可能从不同入口读到两份历史。首次迁移时会在本机备份原库和设置，再合并同一 Windows 账户下的剪贴记录。以后统一保存在 %USERPROFILE%\.ai-for-corian\ClipNest。
+ 重复内容保留最近复制时间、收藏、置顶和已有名称。两个不同的自定义名称各保留一条。若当前保留设置会立即清理记录，请先到设置调整上限或确认清理。
+diff --git a/release/构建说明.txt b/release/构建说明.txt
+index 20e3f31..9c22683 100644
+--- a/release/构建说明.txt
++++ b/release/构建说明.txt
+@@ -1,4 +1,4 @@
+-AFC 3.6.1 · Windows x64
++AFC 3.6.3 · Windows x64
+ 在 Windows PowerShell 7 和 .NET Framework 4.8 环境运行以下命令。源码包附带编译所需的运行库。许可见 release/许可与署名 目录。
+ 将同版 AFC-Windows-x64.zip 中的 AFC/PetMedia 目录复制到源码包根目录，即可在本地构建和验证 115 个动画。此版本沿用 3.3.0 的全部原始动画，请核对 release/Media.csv。
+ 
+@@ -17,7 +17,7 @@ Copy-Item -LiteralPath $media -Destination $dest -Recurse
+ ./release/qa/Test-Handoff.ps1
+ 
+ 发布构建
+-在已检出的 ke-lei/chat-time 仓库中用 git log -1 --format=%H -- PetMedia 获取真实素材提交号。在交互提示中输入这个提交号。3.6.1 正式版的更新检查兼容本项目的新旧地址。若在其他仓库独立发行，请在编译前配置自己的下载地址并同步更新验证脚本。
++在已检出的 ke-lei/AFC 仓库中用 git log -1 --format=%H -- PetMedia 获取真实素材提交号。在交互提示中输入这个提交号。从 3.6.1 起，更新检查兼容本项目的新旧地址。若在其他仓库独立发行，请在编译前配置自己的下载地址并同步更新验证脚本。
+ $commit = Read-Host 'PetMedia commit'
+ ./release/Pack-AFC.ps1 -ProgramDirectory $dest -Media $media -MediaCommit $commit -Destination ./发行
+ ./release/qa/Test-Feed.ps1 -Bundle ./发行
+@@ -29,6 +29,6 @@ $commit = Read-Host 'PetMedia commit'
+ 发布时将 ./兼容更新/assets 下的三个 EXE 和 ./发行/assets 中的清单、程序包、完整包放入同一正式版本，标签要与清单中的 release 对应。请同时发布源码、校验表和署名说明。详见 release/legacy/README.md。
+ 
+ 将最终 10 项附件放在单独目录，在同版源码目录中运行离线核对。详见 src/VERIFY.md。
+-./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.1
++./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.3
+ 
+ 日常构建的版本号来自程序。仅动画有变化时，用 -Version 指定更高的发行版本，保留原程序文件，传 -ReuseProgramZip 指向原程序压缩包。动画内容被授权更新后，需一并更新 release/Media.csv 和许可文件。程序按清单核对文件，不能重压程序包或手工改写已发布的清单。
+diff --git a/src/CHANGELOG.md b/src/CHANGELOG.md
+index c490ccd..217f340 100644
+--- a/src/CHANGELOG.md
++++ b/src/CHANGELOG.md
+@@ -1,3 +1,13 @@
++# AFC 3.6.3 · ClipNest 置顶与列表定位
++
++- 修复重复复制同一条记录后马上点星星，因后台刚刷新复制时间而操作失效的问题。并发改名会保留，记录已删除或标记已变化时仍会阻止过期操作。
++- 修复长列表中从详情页置顶、取消置顶或收藏后，返回时选中记录可能不在屏幕内的问题。搜索词和分类筛选保持不变。
++
++# AFC 3.6.2 · ClipNest 星标置顶
++
++- 列表星星改为置顶开关。实心星星表示已置顶，再点一次按原复制时间归位。
++- 在「⋯」详情中收藏或取消收藏，仍可在「收藏」页查找。保留已有的置顶和收藏状态。
++
+ # AFC 3.6.1 · ClipNest 升级后找回剪贴历史
+ 
+ - 修复从不同入口打开 AFC 时可能读到另一份剪贴库、看起来历史消失的问题。首次迁移先在本机备份，再合并同一 Windows 账户的普通目录和 Codex 缓存中的历史。以后升级直接使用统一目录。
+diff --git a/src/ClipHistory.cs b/src/ClipHistory.cs
+index 5d72433..3df4c62 100644
+--- a/src/ClipHistory.cs
++++ b/src/ClipHistory.cs
+@@ -574,8 +574,12 @@ namespace ChatClock
+             var policy=options;
+             Run(()=>{
+                 var now=DateTimeOffset.UtcNow;
+-                if(store==null || ticket!=Volatile.Read(ref generation) || !store.Items.Contains(item) ||
+-                    (!reviewPending && !favorite && !pinned && store.Usage.LosesProtection(item,now,policy))){
++                // IDs are never reused in this store. A duplicate or rename can replace
++                // the row before the UI sees it. Never overwrite a newer flag change.
++                var latest=store==null?null:store.Items.FirstOrDefault(i=>i.Id==id);
++                if(ticket!=Volatile.Read(ref generation) || latest==null ||
++                    latest.Favorite!=item.Favorite || latest.Pinned!=item.Pinned ||
++                    (!reviewPending && !favorite && !pinned && store.Usage.LosesProtection(latest,now,policy))){
+                     OnUi(()=>{if(!failed)Notice="记录或保留条件已变化，请重新操作。";});return;
+                 }
+                 store.SetFlags(id,favorite,pinned);
+diff --git a/src/ClipPanel.cs b/src/ClipPanel.cs
+index def840d..b8529c1 100644
+--- a/src/ClipPanel.cs
++++ b/src/ClipPanel.cs
+@@ -64,8 +64,9 @@ namespace ChatClock
+             }
+             public string Header {get;internal set;}
+             public string Kind {get{return Item.Kind;}}
+-            public bool IsFavorite {get{return Item.Favorite;}}
+-            public string StarAction {get{return Item.Favorite?"取消收藏":"收藏";}}
++            public bool IsPinned {get{return Item.Pinned;}}
++            public string PinAction {get{return IsPinned?"取消置顶":"置顶";}}
++            internal string FavoriteAction {get{return Item.Favorite?"取消收藏":"收藏";}}
+             public BitmapSource Preview {get{return Item.Thumbnail;}}
+             public string Label {get{return Kind=="image"?"图片":Kind=="files"?"文件":Kind=="link"?"链接":"文本";}}
+             public bool HasDisplayName {get{return Item.DisplayName.Length>0;}}
+@@ -295,8 +296,14 @@ namespace ChatClock
+         CancellationTokenSource nameSave;
+         long? editingId;
+         IList<ClipItem> snapshot;
+-        long? selectedId,priorSelectedId;
+-        double scrollOffset,priorScrollOffset;
++        // A deferred list must not keep any clipboard payload alive.
++        struct ListPosition
++        {
++            internal long? Id;
++            internal bool Pinned,Favorite;
++            internal double Offset;
++        }
++        ListPosition position,priorPosition;
+         bool restoringPosition;
+         Row current;
+         Task<BitmapSource> imageLoad;
+@@ -453,8 +460,8 @@ namespace ChatClock
+             Click("Proceed",()=>{var action=confirmation;CloseConfirmation();if(action!=null)action();});
+             Click("Back",Home);
+             TextAt("Info").SizeChanged+=delegate{if(current!=null && current.Kind=="image")DetailLabels();};
+-            Click("Favorite",()=>Flip(current,true));
+-            Click("Pin",()=>Flip(current,false));
++            Click("Favorite",()=>ToggleFavorite(current));
++            Click("Pin",()=>TogglePin(current));
+             Click("Remove",()=>Remove(current));
+             Click("CopyDetail",()=>Copy(current,false));
+             Click("SavePng",SavePicture);
+@@ -594,7 +601,7 @@ namespace ChatClock
+             Show("MergeStart",!quick);
+             if(quick){
+                 RememberPosition();
+-                priorSelectedId=selectedId;priorScrollOffset=scrollOffset;
++                priorPosition=position;
+                 priorQuery=search.Text;priorFilter=filter;priorPeriod=period;
+                 SetFilters("",0,"");
+             }else{
+@@ -646,9 +653,13 @@ namespace ChatClock
+         {
+             if(filtering!=null || records.ItemsSource==null)return;
+             var selected=records.SelectedItem as Row;
+-            selectedId=selected==null?(long?)null:selected.Item.Id;
+             var scroll=records.Template==null?null:FindScroll(records);
+-            scrollOffset=scroll==null?0:scroll.VerticalOffset;
++            position=new ListPosition{
++                Id=selected==null?(long?)null:selected.Item.Id,
++                Pinned=selected!=null && selected.IsPinned,
++                Favorite=selected!=null && selected.Item.Favorite,
++                Offset=scroll==null?0:scroll.VerticalOffset
++            };
+         }
+         void DeferRows()
+         {
+@@ -673,8 +684,7 @@ namespace ChatClock
+             if(disposed)return;
+             if(reset){
+                 CancelCheck();
+-                selectedId=restoringPosition?priorSelectedId:null;
+-                scrollOffset=restoringPosition?priorScrollOffset:0;
++                position=restoringPosition?priorPosition:new ListPosition();
+             }else RememberPosition();
+             // Detached previews allow explicit filter changes for layout rendering.
+             // Passive history updates wait for the list to become visible.
+@@ -708,10 +718,18 @@ namespace ChatClock
+                     // WPF keeps the default view for a plain list alive after
+                     // detaching it. Own the view so a deleted snapshot can go.
+                     records.ItemsSource=new ListCollectionView(rows);
+-                    int index=selectedId.HasValue?rows.FindIndex(r=>r.Item.Id==selectedId.Value):-1;
++                    int index=position.Id.HasValue?rows.FindIndex(r=>r.Item.Id==position.Id.Value):-1;
+                     records.SelectedIndex=index>=0?index:rows.Count>0?0:-1;
+-                    var scroll=records.Template==null?null:FindScroll(records);
+-                    if(scroll!=null)scroll.ScrollToVerticalOffset(scrollOffset);
++                    if(index>=0 && position.Pinned!=rows[index].IsPinned)
++                        records.ScrollIntoView(rows[index]);
++                    else{
++                        var scroll=records.Template==null?null:FindScroll(records);
++                        if(scroll!=null)scroll.ScrollToVerticalOffset(position.Offset);
++                        // A recycled list estimates heights again. Keep a changed favorite
++                        // visible even if the old offset now points at a different record.
++                        if(index>=0 && position.Favorite!=rows[index].Item.Favorite)
++                            records.ScrollIntoView(rows[index]);
++                    }
+                     TextAt("Counter").Text=(rows.Count==source.Count?rows.Count.ToString("N0"):rows.Count+" / "+source.Count)+" 条记录";
+                     EmptyState();
+                     var pick=afterSearch;afterSearch=null;
+@@ -822,7 +840,7 @@ namespace ChatClock
+             records.SelectedItem=row;
+             if(picking!=null){ToggleMerge(row);return;}
+             switch(button.Name){
+-                case "Star":Flip(row,true);break;
++                case "Star":TogglePin(row);break;
+                 case "Inspect":case "Thumbnail":Inspect(row);break;
+                 case "Copy":case "Body":Copy(row,false);break;
+             }
+@@ -1230,13 +1248,18 @@ namespace ChatClock
+             Notify(history.Preview?"已模拟合并 "+count+" 条，未更改系统剪贴板。":"已合并复制 "+count+" 条，回到目标应用按 Ctrl+V 粘贴。");
+             if(Copied!=null)Copied();
+         }
+-        void Flip(Row row,bool star)
++        void TogglePin(Row row)
++        {
++            if(row!=null)SetFlags(row,row.Item.Favorite,!row.Item.Pinned,row.PinAction);
++        }
++        void ToggleFavorite(Row row)
++        {
++            if(row!=null)SetFlags(row,!row.Item.Favorite,row.Item.Pinned,row.FavoriteAction);
++        }
++        void SetFlags(Row row,bool favorite,bool pinned,string action)
+         {
+-            if(row==null)return;
+             var item=row.Item;
+-            bool favorite=star?!item.Favorite:item.Favorite,pinned=star?item.Pinned:!item.Pinned;
+             if(!favorite && !pinned && history.WouldDelete(item)){
+-                string action=star?"取消收藏":"取消置顶";
+                 AskRemoval(history.PlanRemoval(item,false,true),action+"并删除这条记录？",
+                     "这条记录已经超期或超出保留上限。"+action+"后将立即删除。\n"+
+                     row.Label+" · 北京时间 "+row.Stamp("yyyy-MM-dd HH:mm:ss"),action+"并删除");
+@@ -1262,8 +1285,8 @@ namespace ChatClock
+                 info.Text=current.Label+"  ·  "+timestamp+(item.Kind=="files"?"  ·  "+item.Files.Length+" 项":"");
+                 info.ToolTip=null;
+             }
+-            ButtonAt("Favorite").Content=current.StarAction;
+-            ButtonAt("Pin").Content=item.Pinned?"取消置顶":"置顶";
++            ButtonAt("Favorite").Content=current.FavoriteAction;
++            ButtonAt("Pin").Content=current.PinAction;
+         }
+         void ClearDetail()
+         {
+diff --git a/src/ClipPanel.xaml b/src/ClipPanel.xaml
+index 3fe5fe6..8772369 100644
+--- a/src/ClipPanel.xaml
++++ b/src/ClipPanel.xaml
+@@ -95,10 +95,10 @@
+         </StackPanel>
+        </Button>
+        <Button Name="Star" Grid.Column="2" Background="Transparent" Padding="0" FontFamily="Segoe MDL2 Assets" FontSize="14"
+-               Foreground="{DynamicResource Paint.Muted}" Content="&#xE734;" ToolTip="{Binding StarAction}" AutomationProperties.Name="{Binding StarAction}"/>
++               Foreground="{DynamicResource Paint.Muted}" Content="&#xE734;" ToolTip="{Binding PinAction}" AutomationProperties.Name="{Binding PinAction}"/>
+        <Button Name="Copy" Grid.Column="3" Content="复制" Style="{DynamicResource SmallAction}" Padding="3,3" VerticalAlignment="Center" Background="{DynamicResource Paint.Active}"/>
+        <Button Name="Inspect" Grid.Column="4" Content="⋯" FontSize="17" Padding="0" Background="Transparent"
+-               ToolTip="查看详情、编辑名称、置顶或删除" AutomationProperties.Name="记录详情与更多操作"/>
++               ToolTip="查看详情、收藏、编辑名称或删除" AutomationProperties.Name="记录详情与更多操作"/>
+        <Button Name="MergePick" Grid.Column="2" Grid.ColumnSpan="3" Margin="7,0,3,0" Visibility="Collapsed"
+                VerticalAlignment="Center" Style="{DynamicResource SmallAction}" IsEnabled="{Binding CanPick}"
+                Content="{Binding PickLabel}" ToolTip="按选择顺序加入，再点一次移除"/>
+@@ -109,7 +109,7 @@
+         <Setter TargetName="Headline" Property="Foreground" Value="{DynamicResource Paint.Muted}"/>
+         <Setter TargetName="Headline" Property="FontSize" Value="12.5"/>
+        </DataTrigger>
+-       <DataTrigger Binding="{Binding IsFavorite}" Value="True">
++       <DataTrigger Binding="{Binding IsPinned}" Value="True">
+         <Setter TargetName="Star" Property="Content" Value="&#xE735;"/><Setter TargetName="Star" Property="Foreground" Value="{DynamicResource Paint.GoldText}"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Kind}" Value="files">
+@@ -452,6 +452,7 @@
+     <TextBlock Text="查找与复制" Style="{StaticResource Section}"/>
+     <TextBlock Name="GuideShortcut" Style="{StaticResource Note}"/>
+     <TextBlock Style="{StaticResource Note}" Text="Ctrl+F 聚焦搜索框，用空格组合关键词。按 ↑ ↓ 选择，Enter 复制，Ctrl+Enter 打开详情。"/>
++    <TextBlock Style="{StaticResource Note}" Margin="0,5,0,0" Text="点空心星星置顶，点实心星星让记录回到原来的时间位置。点「⋯」进入详情可收藏或取消收藏。"/>
+     <TextBlock Style="{StaticResource Note}" Margin="0,5,0,0" Text="右键记录选「编辑名称」，也可在列表按 F2 或从详情进入。Enter 保存，Esc 取消。名称和原文都能搜到。清空名称并保存可恢复默认显示。"/>
+     <TextBlock Style="{StaticResource Note}" Margin="0,5,0,0" Text="在普通列表底部点「合并」，依次点文字、代码或链接，也可按 Enter 选取。可跨筛选选 2 至 20 条，再点一次移除。"/>
+     <TextBlock Style="{StaticResource Note}" Margin="0,5,0,0" Text="点「预览」调整顺序，选择换行或空行。点「查看全文」核对拼接结果，长文可翻页，按 Esc 返回排序。含分隔符合计最多 2 MiB。点「合并复制」后自行粘贴。隐藏面板或进入快速取用会取消合并。"/>
+diff --git a/src/Program.cs b/src/Program.cs
+index 86bff4a..0cbf739 100644
+--- a/src/Program.cs
++++ b/src/Program.cs
+@@ -24,8 +24,8 @@ using Forms=System.Windows.Forms;
+ [assembly:System.Reflection.AssemblyDescription("ClipNest 剪贴记录与 chat-time 对话工具")]
+ #endif
+ #if PET_VIDEO
+-[assembly:System.Reflection.AssemblyVersion("3.6.1.0")]
+-[assembly:System.Reflection.AssemblyFileVersion("3.6.1.0")]
++[assembly:System.Reflection.AssemblyVersion("3.6.3.0")]
++[assembly:System.Reflection.AssemblyFileVersion("3.6.3.0")]
+ #else
+ [assembly:System.Reflection.AssemblyVersion("3.0.2.0")]
+ [assembly:System.Reflection.AssemblyFileVersion("3.0.2.0")]
+diff --git a/src/README.md b/src/README.md
+index 6232607..8fb40d8 100644
+--- a/src/README.md
++++ b/src/README.md
+@@ -1,4 +1,4 @@
+-# AFC 3.6.1 大肥鱼海蓝版 · ClipNest 升级后找回剪贴历史
++# AFC 3.6.3 大肥鱼海蓝版 · ClipNest 星标置顶
+ 
+ AFC 把悬浮时钟、互动桌宠、chat-time 对话工具和 ClipNest 剪贴记录放在同一块面板里。适用于 Windows x64，限非商业使用。素材与运行库的许可见 [版权说明](../release/COPYRIGHT.md)。
+ 
+@@ -58,7 +58,9 @@ AFC 把悬浮时钟、互动桌宠、chat-time 对话工具和 ClipNest 剪贴
+ - 启用后记录新复制的文字、代码、HTTP(S) 链接、截图、图片、文件夹或一组文件。重复复制会更新时间并保留收藏和置顶。按 `Alt+V` 快速取用，暂时清除筛选。用方向键选择，按 Enter 重新复制，切回目标应用按 `Ctrl+V` 粘贴。取用成功或在列表按 Esc 后恢复原窗口状态和筛选。
+ - 按 `Ctrl+F` 聚焦搜索框。多个关键词用空格分隔，含空格的短语用英文双引号括起。可叠加类型和时间筛选。今天、近 7 天和近 30 天都按北京时间自然日计算，包含今天。查图片可输入准确像素尺寸，如 `1920x1080`。
+ - **长文命中片段**　正文和链接会显示第一个检索词附近的片段，并突出命中的文字。文件组会显示匹配的文件名，仅目录匹配时标注「路径匹配」，列表不会展开完整路径。按 `Ctrl+Enter` 看详情。按 Enter 复制完整原文或整组文件，省略号只出现在预览中。
+-- 点缩略图或记录右侧「⋯」可看详情、收藏、置顶或删除。资源管理器复制的文件只保留路径引用，重新复制不会重放剪切。移动或删除原文件后引用可能失效。复制路径只返回路径文字。
++- 点记录旁的空心星星置顶，再点实心星星取消置顶，记录按原复制时间归位。点缩略图或右侧「⋯」打开详情，可收藏或取消收藏。收藏不改变排序，置顶不改变收藏状态。
++- 在详情中置顶或取消置顶后，返回列表会显示这条记录的新位置，并保留搜索词和筛选。若点星星仍然只改变收藏，请从托盘退出旧版，检查快捷方式指向的目录，再打开新版。
++- 资源管理器复制的文件只保留路径引用，重新复制不会重放剪切。移动或删除原文件后引用可能失效。复制路径只返回路径文字。
+ - 直接复制的图片和截图会保存无损副本。单击切换原尺寸与适应窗口，按住左键拖动，用 `Ctrl + 滚轮` 对准细节缩放。点「另存 PNG」或按 `Ctrl+S` 将原始像素保存到普通本机文件夹。另存的 PNG 未加密，清空记录不会删除它。以文件形式复制的图片仍是文件引用。
+ 
+ ### 把几段内容一次带走
+diff --git a/src/VERIFY.md b/src/VERIFY.md
+index e6156c6..9465088 100644
+--- a/src/VERIFY.md
++++ b/src/VERIFY.md
+@@ -1,4 +1,4 @@
+-# AFC 3.6.1 构建与验证
++# AFC 3.6.3 构建与验证
+ 
+ 本文列出可复现的命令和验收条件。实际通过情况以每次运行的输出、`results.csv` 和日志为准。多文件海蓝版使用 `-PetVideo` 构建，旧单文件开发分支的 `src/Release.ps1` 不参与本版打包。
+ 
+@@ -37,7 +37,9 @@
+ 
+ ### 回归时重点核对
+ 
+-3.6.1 的剪贴历史迁移使用隔离的模拟库。以下为建议的测试与验收项目。
++在 ClipNest 列表中，分别用仅置顶和仅收藏的示例记录检查星星、提示文字和辅助功能名称。点击星星应切换置顶并保持收藏状态，再次点击应恢复原来的时间分组。检查「收藏」筛选和详情中的独立收藏按钮。超期记录若只靠置顶保留，取消置顶前应提示删除，取消操作后应仍在原位。
++
++在 340 条搜索结果中选第 286 条，从详情页切换置顶和收藏。返回后确认记录在屏幕内、搜索词保留，取消置顶回到原来的顺序。另模拟重复复制或改名后界面尚未收到通知的间隙，验证点星星能生效，已删除或标记冲突的记录不会被改写。\n\n剪贴历史迁移使用隔离的模拟库。以下为建议的测试与验收项目。
+ 
+ ~~~powershell
+ ./src/Test.ps1 -AfcUI -Only ClipMergeTests,ClipMigrationTests,ClipReviewTests,ClipHistoryTests,ClipNameTests,ClipPanelTests
+@@ -115,9 +117,9 @@ Copy-Item -LiteralPath $media -Destination $dest -Recurse
+ 
+ ## 打包与离线更新验证
+ 
+-从已检出的 `ke-lei/chat-time` 仓库运行 `git log -1 --format=%H -- PetMedia` 取得实际素材提交号。回到源码包根目录，沿用上文的 `$dest` 和 `$media`。`发行` 与 `兼容更新` 须为尚不存在的目录。其他仓库独立发行前，请先配置自己的下载地址并同步更新验证脚本。
++从已检出的 `ke-lei/AFC` 仓库运行 `git log -1 --format=%H -- PetMedia` 取得实际素材提交号。回到源码包根目录，沿用上文的 `$dest` 和 `$media`。`发行` 与 `兼容更新` 须为尚不存在的目录。其他仓库独立发行前，请先配置自己的下载地址并同步更新验证脚本。
+ 
+-验证仓库迁移时，分别检查新旧地址下的正式版标签、更新清单和下载附件。用错误的仓库名、发布标签或附件地址作反例，确认不会取用不匹配的文件。在线复测请使用隔离副本。旧版客户端可能无法跟随仓库改名，此时从 [3.6.1 发布页](https://github.com/ke-lei/chat-time/releases/tag/v3.6.1) 获取完整包，在新目录验证手动切换。
++验证仓库迁移时，分别检查新旧地址下的正式版标签、更新清单和下载附件。用错误的仓库名、发布标签或附件地址作反例，确认不会取用不匹配的文件。在线复测请使用隔离副本。旧版客户端可能无法跟随仓库改名，此时从 [最新发布页](https://github.com/ke-lei/AFC/releases/latest) 获取完整包，在新目录验证手动切换。
+ 
+ ~~~powershell
+ $commit = Read-Host 'PetMedia commit'
+@@ -145,7 +147,7 @@ $commit = Read-Host 'PetMedia commit'
+ 用同版源码里的脚本离线复核。把 10 项附件放在单独目录，保留原文件名。请把源码解压到该目录之外。
+ 
+ ~~~powershell
+-./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.1
++./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.3
+ ~~~
+ 
+ 脚本核对两份校验表、三个旧版更新助手内嵌的完整包、主程序和体验版版本、清单中的文件和大小、115 个动画及两份源码包的共用文件。它会与当前源码目录核对关键构建脚本和测试文件，使用其他版本的源码时可能报错。全程只读，不运行附件。
+diff --git a/src/tests/ClipHistoryTests.cs b/src/tests/ClipHistoryTests.cs
+index 54814fb..e9c16a1 100644
+--- a/src/tests/ClipHistoryTests.cs
++++ b/src/tests/ClipHistoryTests.cs
+@@ -567,6 +567,48 @@ namespace ChatClock
+                 Check(h.CopyMerge(plan,rows,false)!=null,"Unpublished duplicate refresh did not invalidate old preview");
+             }
+         }
++        static void PendingFlagChanges()
++        {
++            using(var h=new ClipHistory(true)){
++                var store=(ClipStore)typeof(ClipHistory).GetField("store",
++                    System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(h);
++                var row=h.Items.First(i=>i.Kind=="text");
++                var policy=new ClipOptions();
++                var now=DateTimeOffset.UtcNow;
++                // The worker has refreshed the duplicate but the UI still shows the previous row.
++                store.Add(ClipPayload.FromText(row.Text),now,policy,()=>true);
++                h.SetFlags(row.Id,false,true);
++                Check(h.Items[0].Id==row.Id && h.Items[0].Pinned && !h.Items[0].Favorite && h.Items[0].Time==now,
++                    "A duplicate awaiting publication blocked a pin or lost its new timestamp");
++
++                // A clock rollback can make a refreshed row eligible for immediate removal on unpin.
++                store.Add(ClipPayload.FromText(row.Text),now.AddDays(-31),policy,()=>true);
++                var revision=store.Revision;
++                h.SetFlags(row.Id,false,false);
++                Check(store.Revision==revision,"A stale timestamp allowed silent removal of expired protected data");
++                store.Add(ClipPayload.FromText(row.Text),now,policy,()=>true);
++                store.Rename(row.Id,"updated name",()=>true);
++                h.SetFlags(row.Id,true,true);
++                Check(h.Items[0].Favorite && h.Items[0].Pinned && h.Items[0].DisplayName=="updated name",
++                    "A concurrent rename was lost or blocked a favorite");
++
++                store.SetFlags(row.Id,false,true);
++                revision=store.Revision;
++                h.SetFlags(row.Id,true,false);
++                Check(store.Revision==revision,"A stale unpin overwrote a pending favorite change");
++                store.SetFlags(row.Id,true,false);
++                revision=store.Revision;
++                h.SetFlags(row.Id,false,true);
++                Check(store.Revision==revision,"A stale favorite change overwrote a pending unpin");
++
++                store.Delete(row.Id);
++                store.Add(ClipPayload.FromText(row.Text),now,policy,()=>true);
++                revision=store.Revision;
++                h.SetFlags(row.Id,true,false);
++                Check(store.Revision==revision && store.Items.Single(i=>i.Text==row.Text).Id!=row.Id,
++                    "A stale flag change targeted a new record with the same content");
++            }
++        }
+         static void Preview()
+         {
+             using(var h=new ClipHistory(true)){
+@@ -636,6 +678,7 @@ namespace ChatClock
+             ExportImage(Path.Combine(folder,"output"));
+             Corruption(Path.Combine(folder,"invalid"));
+             Merge();
++            PendingFlagChanges();
+             Preview();
+             Console.WriteLine("PASS ClipNest guards, DPAPI SQLite, deduplication, retention, restart, isolated preview.");
+             return 0;
+diff --git a/src/tests/ClipPanelTests.cs b/src/tests/ClipPanelTests.cs
+index d8276ea..bdad6e9 100644
+--- a/src/tests/ClipPanelTests.cs
++++ b/src/tests/ClipPanelTests.cs
+@@ -345,6 +345,128 @@ namespace ChatClock
+                     "A deleted row, path list, thumbnail or preview survived clearing behind the cover");
+             }
+         }
++        private static async Task PinAndFavorite(Window theme)
++        {
++            using(var clips=new ClipHistory(true))
++            using(var panel=new ClipPanel(clips))
++            using(var host=new UiFixture.MemoryHost(theme,panel)){
++                root=(FrameworkElement)panel.Content;
++                var records=Part<ListBox>("Records");
++                host.Show();
++                Func<ClipPanel.Row[]> rows=()=>records.Items.Cast<ClipPanel.Row>().ToArray();
++                var order=rows().Select(r=>r.Item.Id).ToArray();
++                var headers=rows().Select(r=>r.Header).ToArray();
++                long old=order.Last(),favorite=clips.Items.Single(i=>i.Favorite).Id;
++                Func<long,string,Button> button=(id,name)=>UiFixture.Shown<Button>(records)
++                    .Single(b=>b.Name==name && ((ClipPanel.Row)b.DataContext).Item.Id==id);
++                Action<long,bool> checkStar=(id,pinned)=>{
++                    var star=button(id,"Star");
++                    string action=pinned?"取消置顶":"置顶";
++                    Check((string)star.Content==(pinned?"\uE735":"\uE734") && (string)star.ToolTip==action &&
++                        System.Windows.Automation.AutomationProperties.GetName(star)==action,
++                        "Row star, tooltip and accessible action must follow pin state only");
++                };
++                Action<long,string> press=(id,name)=>{UiFixture.Click(button(id,name));host.UpdateLayout();};
++                Action checkOrder=()=>Check(rows().Select(r=>r.Item.Id).SequenceEqual(order) &&
++                    rows().Select(r=>r.Header).SequenceEqual(headers),"Unpin did not restore the date groups and time order");
++
++                // Existing records can be pinned without a favorite or favorited without a pin.
++                clips.SetFlags(old,false,true);host.UpdateLayout();
++                checkStar(old,true);checkStar(favorite,false);
++                press(old,"Star");
++                checkOrder();checkStar(old,false);
++                Check(!rows().Last().Item.Favorite && !rows().Last().Item.Pinned,"Unpin changed the favorite flag");
++                press(favorite,"Star");
++                checkStar(favorite,true);
++                Check(rows()[0].Item.Id==favorite && rows()[0].Item.Favorite && rows()[0].Item.Pinned &&
++                    rows()[0].Header=="置顶" && rows()[1].Header==headers[0],"Star did not move the favorite to the pinned group");
++                press(favorite,"Star");
++                checkOrder();checkStar(favorite,false);
++                Check(rows().Single(r=>r.Item.Id==favorite).Item.Favorite,"Unpin removed an existing favorite");
++
++                Click("Favorites");host.UpdateLayout();
++                press(favorite,"Star");
++                Check(rows().Single().Header=="置顶","Pinning lost the favorites filter");
++                press(favorite,"Star");
++                Check(rows().Single().Item.Id==favorite && rows().Single().Header!="置顶","Unpin lost a filtered favorite");
++                Click("All");host.UpdateLayout();
++
++                press(old,"Inspect");Click("Favorite");Click("Back");host.UpdateLayout();
++                checkOrder();checkStar(old,false);
++                Check(rows().Last().Item.Favorite && !rows().Last().Item.Pinned,"Detail favorite also pinned the record");
++                press(old,"Inspect");Click("Pin");Click("Back");host.UpdateLayout();
++                checkStar(old,true);
++                Check(rows()[0].Item.Id==old && rows()[0].Item.Favorite && rows()[0].Header=="置顶",
++                    "Detail pin did not update the list or preserve the favorite");
++
++                press(old,"Inspect");Click("Favorite");Click("Back");host.UpdateLayout();
++                var plan=clips.PlanRetention(1,2000,512,DateTimeOffset.UtcNow);
++                Check(plan.Count==0 && await clips.ConfigureAsync(plan,()=>true,"",false),"Pinned record expired early");
++                host.UpdateLayout();
++                press(old,"Star");
++                Check(Part<Grid>("Confirm").Visibility==Visibility.Visible && Part<TextBlock>("Question").Text.Contains("取消置顶并删除"),
++                    "Row star bypassed the warning before removing the last protection");
++                Click("Cancel");host.UpdateLayout();
++                checkStar(old,true);
++            }
++        }
++        private static async Task DetailPinPosition(Window theme)
++        {
++            using(var clips=new ClipHistory(true))
++            using(var panel=new ClipPanel(clips))
++            using(var host=new UiFixture.MemoryHost(theme,panel)){
++                root=(FrameworkElement)panel.Content;
++                const BindingFlags flags=BindingFlags.NonPublic|BindingFlags.Instance;
++                var store=(ClipStore)typeof(ClipHistory).GetField("store",flags).GetValue(clips);
++                var options=new ClipOptions();
++                var now=DateTimeOffset.UtcNow;
++                const int count=340,deep=285;
++                const string query="会议纪要";
++                for(int i=0;i<count;i++)
++                    store.Add(ClipPayload.FromText(query+" "+i),now.AddMinutes(-i),options,()=>true);
++                typeof(ClipHistory).GetMethod("Publish",flags).Invoke(clips,new object[]{null,null,null});
++                var records=Part<ListBox>("Records");
++                var search=Part<TextBox>("QueryText");
++                host.Show();
++                search.Text=query;
++                Func<Task> settle=async ()=>{
++                    await UiFixture.Wait(()=>records.IsEnabled && records.Items.Count==count,"Filtered list did not reload");
++                    host.UpdateLayout();
++                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
++                    host.UpdateLayout();
++                };
++                await settle();
++                var scroll=UiFixture.Shown<ScrollViewer>(records).First();
++                var target=(ClipPanel.Row)records.Items[deep];
++                long id=target.Item.Id;
++                records.ScrollIntoView(target);
++                await settle();
++                Func<Button> inspect=()=>UiFixture.Shown<Button>(records)
++                    .Single(b=>b.Name=="Inspect" && ((ClipPanel.Row)b.DataContext).Item.Id==id);
++                Func<string,Task> change=async action=>{
++                    UiFixture.Click(inspect());host.UpdateLayout();
++                    Click(action);Click("Back");
++                    await settle();
++                    var selected=(ClipPanel.Row)records.SelectedItem;
++                    Check(selected.Item.Id==id && search.Text==query,"Detail action changed selection or search");
++                };
++                Check(scroll.VerticalOffset>500,"Deep selection did not scroll the list");
++                await change("Pin");
++                Check(records.SelectedIndex==0 && scroll.VerticalOffset<2 && ((ClipPanel.Row)records.SelectedItem).Header=="置顶",
++                    "Returning from detail pin left the pinned record above the viewport");
++                await change("Pin");
++                Check(records.SelectedIndex==deep && scroll.VerticalOffset>500,"Detail unpin did not follow the original row");
++                var button=inspect();
++                double center=button.TranslatePoint(new Point(0,button.ActualHeight/2),records).Y;
++                Check(center>0 && center<records.ActualHeight,"Unpinned record is off screen");
++                await change("Favorite");
++                // WPF can change the estimated extent while the same row stays in place.
++                button=inspect();
++                double favoriteCenter=button.TranslatePoint(new Point(0,button.ActualHeight/2),records).Y;
++                Check(records.SelectedIndex==deep && ((ClipPanel.Row)records.SelectedItem).Item.Favorite &&
++                    Math.Abs(favoriteCenter-center)<1,"Favorite change moved the selected row on screen");
++            }
++        }
+         private static async Task HiddenHistory(Window theme)
+         {
+             using(var clips=new ClipHistory(true))
+@@ -928,6 +1050,8 @@ namespace ChatClock
+             }
+             await Retention(host);
+             await PreviewLifetime(host);
++            await PinAndFavorite(host);
++            await DetailPinPosition(host);
+             await HiddenHistory(host);
+             await Merge(host);
+             await Compare(host);
+diff --git a/构建说明.txt b/构建说明.txt
+index 20e3f31..9c22683 100644
+--- a/构建说明.txt
++++ b/构建说明.txt
+@@ -1,4 +1,4 @@
+-AFC 3.6.1 · Windows x64
++AFC 3.6.3 · Windows x64
+ 在 Windows PowerShell 7 和 .NET Framework 4.8 环境运行以下命令。源码包附带编译所需的运行库。许可见 release/许可与署名 目录。
+ 将同版 AFC-Windows-x64.zip 中的 AFC/PetMedia 目录复制到源码包根目录，即可在本地构建和验证 115 个动画。此版本沿用 3.3.0 的全部原始动画，请核对 release/Media.csv。
+ 
+@@ -17,7 +17,7 @@ Copy-Item -LiteralPath $media -Destination $dest -Recurse
+ ./release/qa/Test-Handoff.ps1
+ 
+ 发布构建
+-在已检出的 ke-lei/chat-time 仓库中用 git log -1 --format=%H -- PetMedia 获取真实素材提交号。在交互提示中输入这个提交号。3.6.1 正式版的更新检查兼容本项目的新旧地址。若在其他仓库独立发行，请在编译前配置自己的下载地址并同步更新验证脚本。
++在已检出的 ke-lei/AFC 仓库中用 git log -1 --format=%H -- PetMedia 获取真实素材提交号。在交互提示中输入这个提交号。从 3.6.1 起，更新检查兼容本项目的新旧地址。若在其他仓库独立发行，请在编译前配置自己的下载地址并同步更新验证脚本。
+ $commit = Read-Host 'PetMedia commit'
+ ./release/Pack-AFC.ps1 -ProgramDirectory $dest -Media $media -MediaCommit $commit -Destination ./发行
+ ./release/qa/Test-Feed.ps1 -Bundle ./发行
+@@ -29,6 +29,6 @@ $commit = Read-Host 'PetMedia commit'
+ 发布时将 ./兼容更新/assets 下的三个 EXE 和 ./发行/assets 中的清单、程序包、完整包放入同一正式版本，标签要与清单中的 release 对应。请同时发布源码、校验表和署名说明。详见 release/legacy/README.md。
+ 
+ 将最终 10 项附件放在单独目录，在同版源码目录中运行离线核对。详见 src/VERIFY.md。
+-./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.1
++./release/qa/Test-Distribution.ps1 -Directory ./发布附件 -Tag v3.6.3
+ 
+ 日常构建的版本号来自程序。仅动画有变化时，用 -Version 指定更高的发行版本，保留原程序文件，传 -ReuseProgramZip 指向原程序压缩包。动画内容被授权更新后，需一并更新 release/Media.csv 和许可文件。程序按清单核对文件，不能重压程序包或手工改写已发布的清单。
